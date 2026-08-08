@@ -1,0 +1,38 @@
+# 📚 Biblioteca de trilhas — cada linha: genero | prompt
+# Baseado na análise de Uppbeat + Epidemic Sound (gêneros/moods mais usados por criadores)
+# Gere com: python biblioteca.py  (gera base 30s + loop 120s automaticamente)
+
+# ── Lo-Fi / Chill (gênero #1 em vlogs, estudo, commentary) ─────────────
+lofi | Mellow lo-fi hip hop beat, 75 BPM, warm vinyl crackle, mellow electric piano chords, soft boom bap drums, relaxing mood
+lofi | Chill lo-fi beats for studying, 80 BPM, jazzy chords, soft bass, gentle hi-hats, nostalgic mood
+lofi | Relaxing lo-fi instrumental, rainy day vibes, vinyl noise, dreamy Rhodes piano, laid back drums, calm
+
+# ── Cinematic / Epic (#2: storytelling, docs, trailers) ────────────────
+cinematic | Epic cinematic orchestral track, 60 BPM, dramatic brass, soaring strings, deep percussion, movie trailer mood
+cinematic | Emotional cinematic piano and strings, slow tempo, uplifting crescendo, inspiring atmosphere
+cinematic | Tension building cinematic score, dark strings, pulsing bass, suspenseful drums, thriller mood
+
+# ── Synthwave / Synth Pop (#3: trends, lifestyle, transitions) ──────────
+synthwave | Retro synthwave track, 110 BPM, neon 80s vibes, driving bassline, analog synth arpeggios, electronic drums
+synthwave | Outrun synthwave, 100 BPM, energetic arpeggios, punchy kick, dreamy pads, night drive atmosphere
+synthwave | Dreamy synth pop, 100 BPM, bright analog synths, catchy melodic hooks, soft drums, uplifting
+
+# ── Ambient (#4: backgrounds, meditação, relax) ────────────────────────
+ambient | Calm ambient soundscape, slow evolving pads, soft piano notes, gentle airy textures, meditative
+ambient | Peaceful ambient background music, warm drone, subtle chimes, minimal percussion, spa atmosphere
+
+# ── EDM / Upbeat Electronic (#5: gaming, esportes, tutoriais) ───────────
+edm | Upbeat EDM dance track, 128 BPM, energetic synths, four on the floor kick, catchy melody, festival vibe
+edm | Progressive house track, 126 BPM, uplifting chords, driving bass, euphoric breakdown, dancefloor energy
+
+# ── Corporate / Uplifting (#6: tech reviews, business, apresentações) ───
+corporate | Bright corporate uplifting music, 110 BPM, clean electric guitar, energetic drums, positive and modern
+corporate | Minimal corporate background music, 100 BPM, subtle electronic pulse, soft piano, professional mood
+corporate | Inspirational business track, 115 BPM, uplifting synths, driving rhythm, motivational atmosphere
+
+# ── Acoustic / Indie (#7: DIY, cooking, wholesome) ─────────────────────
+acoustic | Warm acoustic guitar instrumental, 90 BPM, gentle fingerpicking, light percussion, cozy homey feeling
+acoustic | Upbeat indie folk track, 100 BPM, strummed acoustic guitar, cheerful whistling melody, optimistic
+
+# ── Motivational / Fitness (#8: treinos, transformações) ────────────────
+motivational | High energy motivational track, 120 BPM, driving electronic beat, powerful brass stabs, triumphant mood
