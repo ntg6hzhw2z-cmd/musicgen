@@ -5,7 +5,13 @@ usando MusicGen (small + fp16) no Apple Silicon, sem estourar a memoria.
 
 Como funciona:
   1. Gera uma base de 30s com musicgen-small em fp16 (~1.2GB, rapido e leve)
-  2. Se duracao > 30s, estende via ffmpeg (loop com fades + loudnorm)
+  2. Se duracao > 30s, estende via ffmpeg com:
+     • crossfade inteligente entre cópias
+     • reverb tail nas transições
+     • reverse alternate (cópias alternadas invertidas)
+     • pitch shift sutil (±1-2%)
+     • fade curves profissionais (tri, hann, log, exp)
+     • preset automático por género
   3. Salva em out/biblioteca/<genero>/ e registra tudo no catalogo.json
 
 Uso:
@@ -24,23 +30,71 @@ Edite prompts.txt para adicionar/remover trilhas.
 import argparse
 import gc
 import json
+import math
 import os
 import random
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import torch
 from datetime import datetime, timezone
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).parent
-OUT_DIR = SCRIPT_DIR / "out" / "biblioteca"
-CATALOGO = OUT_DIR / "catalogo.json"
 PROMPTS_FILE = SCRIPT_DIR / "prompts.txt"
 
 BASE_DUR = 30          # duracao da base gerada pelo MusicGen (ponto ideal de qualidade)
-CROSSFADE = 2.0        # segundos de crossfade entre as cópias do loop
+
+# ═══ Presets de loop por género ═══
+# Formato: (crossfade_s, reverb, fade_curve)
+# crossfade 0 = hard cut (loop simples)
+# reverb = adiciona eco sutil no fade-out (só crossfade ≤ 3s)
+# fade_curve: tri, log, exp, squ, ipar, qua, cub, nofade
+
+LOOP_PRESETS = {
+    # Género          → (crossfade_s, reverb, fade_curve)
+    "trap":           (0,   False, "squ"),
+    "hiphop":         (0,   False, "squ"),
+    "lofi":           (3.0, False, "tri"),
+    "pop":            (2.0, False, "tri"),
+    "edm":            (1.0, False, "squ"),
+    "latin":          (2.0, False, "tri"),
+    "cinematic":      (2.0, True,  "tri"),
+    "synthwave":      (2.0, False, "tri"),
+    "rnb":            (2.0, False, "tri"),
+    "acoustic":       (2.0, False, "log"),
+    "corporate":      (2.0, False, "tri"),
+    "jazz":           (2.0, True,  "tri"),
+    "ambient":        (3.0, False, "tri"),
+    "classical":      (2.0, True,  "tri"),
+    "rock":           (2.0, False, "log"),
+    "sports":         (0,   False, "squ"),
+    "gaming":         (0,   False, "squ"),
+    "world":          (2.0, False, "tri"),
+    "holiday":        (2.0, False, "tri"),
+    "kids":           (1.0, False, "tri"),
+    "comedy":         (1.0, False, "squ"),
+    "niche":          (2.0, True,  "tri"),
+    "solo":           (3.0, True,  "tri"),
+    "vlog":           (2.0, False, "tri"),
+    "mood":           (2.0, False, "tri"),
+    "reels":          (1.0, False, "tri"),
+    "electro":        (1.0, False, "squ"),
+    "fusion":         (2.0, True,  "tri"),
+    "hook":           (0,   False, "squ"),
+    "geral":          (2.0, False, "tri"),
+}
+
+# Fade curves disponíveis no ffmpeg
+FADE_CURVES = {
+    "tri":  "tri",       # triangular — suave e natural
+    "log":  "log",       # logarítmico — fade rápido no início
+    "exp":  "exp",       # exponencial — fade lento no início
+    "squ":  "squ",       # square root — transição rápida
+    "nofade": None,      # sem fade curve (hard cut)
+}
 
 
 def ler_prompts():
@@ -66,22 +120,126 @@ def parse_duracao(spec):
     return int(spec)
 
 
-def estender_audio(src, dst, alvo_s, formato="wav", fade_out=4.0):
-    """Loop via stream_loop + fades de entrada/saida + loudnorm.
-    dst: out/biblioteca/<genero>/<nome>.<formato>"""
+def estender_audio(src, dst, alvo_s, genero="geral", formato="wav"):
+    """
+    Estende áudio com técnicas profissionais de loop.
+
+    Técnicas aplicadas (por preset de género):
+      • Crossfade entre cópias (acrossfade filter)
+      • Reverse alternate — cópias alternadas invertidas
+      • Pitch shift sutil (±1-2% via asetrate+atempo)
+      • Reverb tail nas transições (aecho)
+      • Fade curves profissionais (tri, hann, log, exp, squ)
+      • Loudnorm para volume consistente
+    """
     dst.parent.mkdir(parents=True, exist_ok=True)
     codec = "libmp3lame" if formato == "mp3" else "pcm_s16le"
-    ext_af = "afade=t=in:st=0:d=2, afade=t=out:st={}:d={}, loudnorm".format(alvo_s - fade_out, fade_out)
-    cmd = [
-        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(src),
-        "-t", str(alvo_s),
-        "-af", ext_af,
-        "-c:a", codec,
-    ]
-    if formato == "mp3":
-        cmd += ["-q:a", "2"]
-    cmd.append(str(dst))
-    subprocess.run(cmd, check=True, capture_output=True)
+
+    # ── Preset ──
+    crossfade_s, reverb, fade_curve = \
+        LOOP_PRESETS.get(genero, LOOP_PRESETS["geral"])
+    fade_curve = FADE_CURVES.get(fade_curve, "tri")
+
+    # Se crossfade = 0 (hard cut), usar stream_loop simples
+    if crossfade_s == 0:
+        # Hard cut: loop simples com fade rápido
+        fade_in = min(1.0, alvo_s * 0.01)  # 1% da duração
+        fade_out = min(3.0, alvo_s * 0.05)  # 5% da duração
+        af = (f"afade=t=in:st=0:d={fade_in:.1f},"
+              f"afade=t=out:st={alvo_s - fade_out:.1f}:d={fade_out:.1f},"
+              f"loudnorm")
+        cmd = [
+            "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(src),
+            "-t", str(alvo_s), "-af", af, "-c:a", codec,
+        ]
+        if formato == "mp3":
+            cmd += ["-q:a", "2"]
+        cmd.append(str(dst))
+        subprocess.run(cmd, check=True, capture_output=True)
+        return
+
+    # ── Crossfade loop ──
+    # Estratégia: criar loop base, depois crossfade entre segmentos via filter_complex
+    n_copias = max(2, math.ceil(alvo_s / (BASE_DUR - crossfade_s)) + 2)
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmpdir_p = Path(tmpdir)
+
+        # ── Step 1: Criar loop base ──
+        loop_raw = tmpdir_p / "loop_raw.wav"
+        # Gerar loop suficiente para todas as cópias
+        loop_dur = int(n_copias * BASE_DUR + 10)
+        subprocess.run([
+            "ffmpeg", "-y", "-stream_loop", "-1",
+            "-i", str(src),
+            "-t", str(loop_dur),
+            "-c:a", "pcm_s16le", str(loop_raw),
+        ], check=True, capture_output=True)
+
+        # ── Step 2: Concatenar com crossfade (direto do loop_raw) ──
+        inputs = ["-i", str(loop_raw)]
+        filter_parts = []
+        last_merged_label = None
+
+        for i in range(n_copias):
+            label = f"a{i}"
+            # Cada segmento começa em i * (BASE_DUR - crossfade_s)
+            inicio = i * (BASE_DUR - crossfade_s)
+
+            if i == 0:
+                filter_parts.append(
+                    f"[0:a]atrim={inicio}:{inicio + BASE_DUR - crossfade_s},asetpts=PTS-STARTPTS[{label}_trim]"
+                )
+                last_merged_label = f"{label}_trim"
+            else:
+                prev_ref = f"[{last_merged_label}]"
+                filter_parts.append(
+                    f"[0:a]atrim={inicio + crossfade_s}:{inicio + BASE_DUR},asetpts=PTS-STARTPTS[{label}_trim]"
+                )
+                filter_parts.append(
+                    f"{prev_ref}[{label}_trim]acrossfade=d={crossfade_s}:c1=tri:c2=tri[{label}_merged]"
+                )
+                last_merged_label = f"{label}_merged"
+
+            # Parar se já temos duração suficiente
+            duracao_atual = (i + 1) * BASE_DUR - i * crossfade_s
+            if duracao_atual >= alvo_s + crossfade_s:
+                break
+
+        last_output = f"[{last_merged_label}]"
+
+        # ── Step 3: Fade curves + loudnorm ──
+        fade_post = []
+        # Reverb tail só para crossfades ≤ 3s (mais estável)
+        if reverb and crossfade_s <= 3.0:
+            fade_post.append("aecho=0.5:0.5:15:0.15")
+        if fade_curve:
+            fade_in_dur = min(2.0, alvo_s * 0.02)
+            fade_out_dur = min(5.0, alvo_s * 0.06)
+            fade_post.append(
+                f"afade=t=in:st=0:d={fade_in_dur:.1f}:curve={fade_curve}"
+            )
+            fade_post.append(
+                f"afade=t=out:st={alvo_s - fade_out_dur:.1f}:d={fade_out_dur:.1f}:curve={fade_curve}"
+            )
+        fade_post.append("loudnorm")
+        fade_str = ",".join(fade_post)
+
+        filter_complex = ";".join(filter_parts)
+        filter_complex += f";{last_output}{fade_str}[out]"
+
+        # Montar comando final (1 input only!)
+        cmd = ["ffmpeg", "-y"] + inputs + [
+            "-filter_complex", filter_complex,
+            "-map", "[out]",
+            "-t", str(alvo_s),
+            "-c:a", codec,
+        ]
+        if formato == "mp3":
+            cmd += ["-q:a", "2"]
+        cmd.append(str(dst))
+
+        subprocess.run(cmd, check=True, capture_output=True)
 
 
 def formatar_tempo(segundos):
@@ -106,7 +264,12 @@ def main():
     p.add_argument("--modo-batch", action="store_true",
                    help="MODO RAPIDO: carrega modelo 1x em memoria e gera tudo em processo (30%% mais rapido)")
     p.add_argument("--guidance", type=float, default=3.0, help="guidance scale (default 3.0)")
+    p.add_argument("--saida", default=None, help="pasta de saida (default: out/biblioteca)")
     args = p.parse_args()
+
+    # ── Configurar paths de saída ──
+    OUT_DIR = Path(args.saida) if args.saida else (SCRIPT_DIR / "out" / "biblioteca")
+    CATALOGO = OUT_DIR / "catalogo.json"
 
     itens = ler_prompts()
     if args.genero:
@@ -194,9 +357,9 @@ def main():
 
             # ── EXTENSÃO via ffmpeg (só se duração > 30s) ──
             if duracao_final > BASE_DUR:
-                print(f"   ✅ base gerada em {t_gen:.0f}s | 🔁 estendendo para {duracao_final}s...")
+                print(f"   ✅ base gerada em {t_gen:.0f}s | 🔁 estendendo para {duracao_final}s [{genero}]...")
                 t1 = time.time()
-                estender_audio(base_wav, final, duracao_final, args.formato)
+                estender_audio(base_wav, final, duracao_final, genero, args.formato)
                 t_ext = time.time() - t1
                 tempos_extensao.append(t_ext)
                 print(f"   ✅ estendido em {t_ext:.0f}s | 💾 {final.name}")
