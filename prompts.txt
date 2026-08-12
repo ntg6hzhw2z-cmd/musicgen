@@ -1,38 +1,408 @@
-# 📚 Biblioteca de trilhas — cada linha: genero | prompt
-# Baseado na análise de Uppbeat + Epidemic Sound (gêneros/moods mais usados por criadores)
-# Gere com: python biblioteca.py  (gera base 30s + loop 120s automaticamente)
+# 📚 Biblioteca de trilhas — MusicGen Prompts (350+ tracks, otimizado p/ social)
+# Baseado: Uppbeat + Epidemic Sound + Artlist + Tendências TikTok/Reels 2025-2026
+# Cada linha: genero | prompt
+# Gere com: python biblioteca.py --modo-batch (30s, sem loop)
 
-# ── Lo-Fi / Chill (gênero #1 em vlogs, estudo, commentary) ─────────────
-lofi | Mellow lo-fi hip hop beat, 75 BPM, warm vinyl crackle, mellow electric piano chords, soft boom bap drums, relaxing mood
-lofi | Chill lo-fi beats for studying, 80 BPM, jazzy chords, soft bass, gentle hi-hats, nostalgic mood
-lofi | Relaxing lo-fi instrumental, rainy day vibes, vinyl noise, dreamy Rhodes piano, laid back drums, calm
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  TIER 1 — VIRAL KINGS (phonk, trap, lofi, pop, edm, latin)          ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
 
-# ── Cinematic / Epic (#2: storytelling, docs, trailers) ────────────────
-cinematic | Epic cinematic orchestral track, 60 BPM, dramatic brass, soaring strings, deep percussion, movie trailer mood
-cinematic | Emotional cinematic piano and strings, slow tempo, uplifting crescendo, inspiring atmosphere
-cinematic | Tension building cinematic score, dark strings, pulsing bass, suspenseful drums, thriller mood
+# ── PHONK / TRAP (gaming, sports, transitions — #1 engagement) ──
+trap | Phonk beat, 130 BPM, distorted cowbell melody, heavy 808 bass, gritty underground, viral energy
+trap | Aggressive phonk drift, 140 BPM, dark Memphis sample, punchy kicks, gaming montage, high energy
+trap | Trap beat, 140 BPM, heavy 808 bass, fast hi-hats, dark synth melody, modern urban
+trap | Hard trap instrumental, 150 BPM, distorted 808 slides, aggressive drums, intense workout
+trap | Dark trap, 135 BPM, minor key melody, deep sub bass, crisp snares, street atmosphere
+trap | UK drill beat, 142 BPM, sliding 808s, dark piano stabs, aggressive drums, tense
+trap | Hybrid trap EDM, 150 BPM, massive supersaw drops, 808 fills, festival energy, explosive
+trap | Minimal phonk, 125 BPM, lo-fi cowbell, simple 808 pattern, sparse drums, underground
+trap | Phonk funk, 128 BPM, funky guitar sample, phonk drums, groovy bass, danceable
+trap | Trap soul, 130 BPM, smooth pads, trap drums, melancholic melody, emotional
 
-# ── Synthwave / Synth Pop (#3: trends, lifestyle, transitions) ──────────
-synthwave | Retro synthwave track, 110 BPM, neon 80s vibes, driving bassline, analog synth arpeggios, electronic drums
-synthwave | Outrun synthwave, 100 BPM, energetic arpeggios, punchy kick, dreamy pads, night drive atmosphere
-synthwave | Dreamy synth pop, 100 BPM, bright analog synths, catchy melodic hooks, soft drums, uplifting
+# ── LO-FI / CHILL (vlogs, study, cooking, lifestyle — mais downloads) ──
+lofi | Mellow lo-fi hip hop, 75 BPM, warm vinyl crackle, electric piano, soft boom bap, cozy study
+lofi | Chill lo-fi study beats, 80 BPM, jazzy chords, gentle bass, dusty hi-hats, focused
+lofi | Rainy day lo-fi, 72 BPM, vinyl noise, dreamy Rhodes, soft drums, window rain ambience
+lofi | Lo-fi jazz hop, 85 BPM, warm sax samples, walking bassline, late night city vibes
+lofi | Sleepy lo-fi lullaby, 70 BPM, soft pads, muted kicks, music box melody, bedtime
+lofi | Upbeat lo-fi groove, 88 BPM, bouncy drums, happy piano loop, morning coffee energy
+lofi | Lo-fi bossa nova, 82 BPM, nylon guitar, soft percussion, warm crackle, sunset
+lofi | Lo-fi synthwave, 78 BPM, analog pads, lo-fi drums, retro nostalgia, neon dreams
+lofi | Lo-fi guitar, 76 BPM, fingerpicked guitar, tape warmth, gentle rain, intimate
+lofi | Lo-fi soul, 83 BPM, dusty soul samples, warm bass, soft drums, golden hour
 
-# ── Ambient (#4: backgrounds, meditação, relax) ────────────────────────
-ambient | Calm ambient soundscape, slow evolving pads, soft piano notes, gentle airy textures, meditative
-ambient | Peaceful ambient background music, warm drone, subtle chimes, minimal percussion, spa atmosphere
+# ── POP / HYPERPOP / SYNTH-POP (beauty, fashion, challenges, lifestyle) ──
+pop | Hyperpop instrumental, 145 BPM, glitchy synths, distorted bass, chaotic energy, brat aesthetic
+pop | Synth pop bright, 115 BPM, catchy arpeggios, punchy drums, uplifting, feel-good summer
+pop | Indie pop upbeat, 120 BPM, jangly guitars, handclaps, youthful energy, viral dance challenge
+pop | Dance pop, 122 BPM, four on the floor, bright leads, radio-ready, energetic party
+pop | Bedroom pop dreamy, 95 BPM, dreamy synths, lo-fi production, intimate, cozy aesthetic
+pop | Electropop retro, 108 BPM, 80s drums, neon synths, catchy hooks, fashion runway
+pop | City pop, 105 BPM, funky bass, brass stabs, warm production, Tokyo night drive
+pop | Alt pop, 100 BPM, quirky percussion, indie synths, offbeat charm, creative edit
+pop | Teen pop, 130 BPM, energetic beat, bright melody, youthful bounce, TikTok dance
+pop | K-pop inspired, 120 BPM, punchy production, synth hooks, polished energy, choreography
 
-# ── EDM / Upbeat Electronic (#5: gaming, esportes, tutoriais) ───────────
-edm | Upbeat EDM dance track, 128 BPM, energetic synths, four on the floor kick, catchy melody, festival vibe
-edm | Progressive house track, 126 BPM, uplifting chords, driving bass, euphoric breakdown, dancefloor energy
+# ── EDM / HOUSE / ELECTRONIC (gaming, fitness, tech, party) ──
+edm | Tropical house, 110 BPM, steel drums, plucky synths, relaxed beach energy, summer vacation
+edm | Slap house, 124 BPM, bouncy bass, pitched vocal chops, groovy rhythm, modern club
+edm | Future bass, 150 BPM, shimmering chords, emotional drops, colorful, festival feels
+edm | Deep house, 120 BPM, warm chords, groovy bassline, soulful, sunset rooftop
+edm | Progressive house, 126 BPM, uplifting chords, driving bass, euphoric breakdown, mainstage
+edm | Melodic techno, 124 BPM, hypnotic arpeggios, deep bass, dark warehouse, Afterlife style
+edm | Upbeat EDM, 128 BPM, energetic synths, four on the floor, catchy drop, festival anthem
+edm | Lo-fi house, 118 BPM, dusty drum machine, warm chord stabs, intimate basement club
+edm | Tech house, 125 BPM, rolling bassline, crisp percussion, club groove, underground
+edm | Drum and bass, 170 BPM, fast breakbeats, deep sub bass, energetic, high intensity
+edm | Dubstep, 140 BPM, heavy wobble bass, sharp snare, aggressive drops, powerful
+edm | Trance, 138 BPM, rolling bassline, euphoric supersaw leads, emotional, uplifting
+edm | Hardstyle, 150 BPM, distorted kick, reverse bass, screeching synths, raw festival
+edm | Garage house, 125 BPM, shuffle beat, organ bass, soulful vocal chops, UK club
+edm | Organic house, 118 BPM, ethnic instruments, deep groove, natural textures, Burning Man
 
-# ── Corporate / Uplifting (#6: tech reviews, business, apresentações) ───
-corporate | Bright corporate uplifting music, 110 BPM, clean electric guitar, energetic drums, positive and modern
-corporate | Minimal corporate background music, 100 BPM, subtle electronic pulse, soft piano, professional mood
-corporate | Inspirational business track, 115 BPM, uplifting synths, driving rhythm, motivational atmosphere
+# ── LATIN / AFROBEATS / WORLD (dance, travel, fashion, viral) ──
+latin | Reggaeton beat, 94 BPM, dembow rhythm, synth melody, punchy kick, Caribbean party
+latin | Afrobeats, 110 BPM, log drum, rhythmic guitar, upbeat percussion, West African dance
+latin | Amapiano, 112 BPM, log drum bass, jazzy keys, shakers, South African sunset
+latin | Bossa nova, 120 BPM, nylon guitar, soft percussion, warm bass, Rio sunset
+latin | Latin pop, 100 BPM, tropical synths, reggaeton beat, Spanish guitar, summer hit
+latin | Dancehall, 100 BPM, energetic riddim, synth stabs, Caribbean club energy
+latin | Salsa cubana, 95 BPM, piano montuno, congas, timbales, brass, dance party
+latin | Tango argentino, 60 BPM, bandoneon, dramatic strings, passionate, Buenos Aires
+latin | Samba brasileiro, 105 BPM, surdo drums, cuíca, cavaquinho, carnival energy
+latin | Cumbia, 90 BPM, accordion melody, guacharaca, tropical groove, Colombia
+latin | Mariachi, 120 BPM, trumpets, violins, guitarrón, fiesta celebration, Mexico
+latin | Reggae, 75 BPM, skank guitar, deep bass, one drop, Jamaican sunshine
+latin | Mambo, 100 BPM, brass section, piano, percussion, classic Latin dance
+latin | Merengue, 125 BPM, accordion, tambora, güira, Dominican party energy
+latin | Bollywood fusion, 120 BPM, sitar, tabla, dhol, electronic beats, colorful
 
-# ── Acoustic / Indie (#7: DIY, cooking, wholesome) ─────────────────────
-acoustic | Warm acoustic guitar instrumental, 90 BPM, gentle fingerpicking, light percussion, cozy homey feeling
-acoustic | Upbeat indie folk track, 100 BPM, strummed acoustic guitar, cheerful whistling melody, optimistic
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  TIER 2 — UNIVERSAL WORKHORSES (cinematic, synthwave, r&b, acoustic) ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
 
-# ── Motivational / Fitness (#8: treinos, transformações) ────────────────
-motivational | High energy motivational track, 120 BPM, driving electronic beat, powerful brass stabs, triumphant mood
+# ── CINEMATIC / EPIC (storytelling, docs, travel, trailers) ──
+cinematic | Epic orchestral trailer, 60 BPM, dramatic brass, soaring strings, powerful percussion
+cinematic | Emotional cinematic piano, slow tempo, strings swells, uplifting crescendo, hope
+cinematic | Tension thriller score, dark strings, pulsing bass, suspenseful drums, crime
+cinematic | Adventure orchestral, 70 BPM, heroic fanfares, sweeping strings, wonder discovery
+cinematic | Beautiful nature score, soft strings, woodwinds, gentle piano, Planet Earth
+cinematic | Nostalgic cinematic, warm analog textures, sentimental strings, bittersweet
+cinematic | Horror ambient, eerie textures, dissonant strings, supernatural dread, tense
+cinematic | Action chase, 130 BPM, aggressive drums, staccato strings, building intensity
+cinematic | Sci-fi cinematic, deep synths, orchestra hybrid, futuristic, space exploration
+cinematic | Romantic cinematic, 65 BPM, sweeping strings, soft piano, love story, wedding
+cinematic | Western cinematic, 55 BPM, acoustic guitar, harmonica, desert landscape, cowboy
+cinematic | Documentary ambient, 75 BPM, minimal piano, subtle strings, informative, neutral
+
+# ── SYNTHWAVE / RETRO / VAPORWAVE (gaming, tech, transitions, aesthetic) ──
+synthwave | Retro synthwave, 110 BPM, neon 80s vibes, driving bassline, analog arpeggios, night drive
+synthwave | Outrun dark synth, 100 BPM, gritty bass, pulsing kick, cyberpunk dystopia
+synthwave | Dreamy synth pop, 100 BPM, bright pads, catchy hooks, uplifting nostalgia
+synthwave | Chillwave washed out, 95 BPM, reverb heavy synths, retro 80s nostalgia, floating
+synthwave | Vaporwave, 85 BPM, slowed samples, mallsoft aesthetic, pastel pink, internet
+synthwave | Darksynth, 105 BPM, industrial textures, horror synth, Carpenter style, intense
+synthwave | Synthwave rock, 115 BPM, electric guitar, synth leads, driving drums, action
+synthwave | Space synth, 90 BPM, cosmic pads, arpeggiated bass, sci-fi, starship voyage
+
+# ── R&B / SOUL / FUNK (beauty, fashion, luxury, lifestyle) ──
+rnb | Contemporary R&B, 85 BPM, smooth pads, trap drums, sensual bass, modern love
+rnb | Neo soul groove, 75 BPM, warm Rhodes, D'Angelo drums, deep bass, intimate night
+rnb | Funk groove, 105 BPM, syncopated guitar, tight drums, slap bass, dancefloor
+rnb | Smooth soul ballad, 65 BPM, lush strings, soft drums, romantic sax, candlelit
+rnb | Modern gospel soul, 80 BPM, organ chords, choir pads, uplifting spiritual warmth
+rnb | Motown soul, 110 BPM, punchy brass, tambourine, walking bass, classic feel good
+rnb | Lo-fi R&B, 78 BPM, dusty samples, soft 808s, melancholic, late night vibes
+rnb | Funk pop, 112 BPM, funky guitar, synth bass, upbeat, Bruno Mars style, joyful
+rnb | Soulful house, 120 BPM, diva vocal chops, piano stabs, four on floor, uplifting
+rnb | Quiet storm, 70 BPM, smooth sax, slow jam, romantic atmosphere, bedroom
+
+# ── ACOUSTIC / FOLK / INDIE (cooking, DIY, travel, wholesome, nature) ──
+acoustic | Warm acoustic guitar, 90 BPM, gentle fingerpicking, light percussion, cozy home
+acoustic | Upbeat indie folk, 100 BPM, strummed guitar, cheerful whistle, optimistic morning
+acoustic | Americana folk, 85 BPM, banjo, acoustic guitar, harmonica, dusty road trip
+acoustic | Blues acoustic, 75 BPM, slide guitar, foot stomp, Delta swamp, raw soulful
+acoustic | Spanish flamenco, 120 BPM, passionate strumming, palmas, Andalusian fire
+acoustic | Celtic folk, 110 BPM, fiddle, tin whistle, bodhran, Irish pub joy
+acoustic | Bluegrass, 140 BPM, fast banjo rolls, mandolin chops, fiddle breaks, barn dance
+acoustic | Singer-songwriter, 80 BPM, intimate guitar, storytelling, fireplace warmth
+acoustic | Indie surf, 115 BPM, reverb guitar, upbeat drums, beach day, California
+acoustic | Folk pop, 95 BPM, acoustic strumming, catchy melody, campfire singalong
+
+# ── CORPORATE / BUSINESS (tech reviews, B2B, apresentações, branding) ──
+corporate | Bright corporate uplifting, 110 BPM, clean guitar, energetic drums, positive modern
+corporate | Minimal corporate ambient, 100 BPM, subtle pulse, soft piano, professional clean
+corporate | Tech innovation, 120 BPM, clean electronic beats, modern arpeggios, futuristic startup
+corporate | Inspirational business, 115 BPM, uplifting synths, driving rhythm, motivational
+corporate | Corporate elegant, 90 BPM, warm pads, gentle pulse, understated luxury, waiting room
+corporate | Corporate acoustic, 105 BPM, fingerpicked guitar, light percussion, sustainable brand
+corporate | Corporate cinematic, 95 BPM, building strings, soft brass, confident, annual report
+corporate | Corporate pop, 110 BPM, positive synth, clean beat, approachable, friendly brand
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  TIER 3 — SOLID NICHE PLAYERS (jazz, ambient, classical, rock)       ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+# ── JAZZ (cooking, lifestyle elegante, podcasts, cafés) ──
+jazz | Smooth jazz, 100 BPM, mellow saxophone, electric piano, walking bass, lounge
+jazz | Bebop jazz, 180 BPM, fast walking bass, swinging drums, virtuosic piano, energetic
+jazz | Cool jazz noir, 65 BPM, muted trumpet, brushed drums, double bass, smoky club
+jazz | Acid jazz fusion, 110 BPM, funky bass, electronic textures, urban cool
+jazz | Latin jazz, 130 BPM, salsa piano, congas, timbales, festive energy
+jazz | Jazz trio intimate, 120 BPM, piano bass drums, swinging interplay, classy
+jazz | Gypsy jazz manouche, 140 BPM, acoustic guitar, violin, Paris café, Django
+jazz | Dark jazz noir, 60 BPM, moody sax, double bass, film shadows, detective
+jazz | Jazz funk, 115 BPM, electric bass, synth, funky drums, 70s cop show
+jazz | Big band swing, 140 BPM, brass section, swinging rhythm, vintage dance hall
+jazz | Piano jazz bar, 85 BPM, solo piano, cocktail lounge, sophisticated evening
+
+# ── AMBIENT (meditação, spa, fundo, real estate, sleep) ──
+ambient | Calm ambient soundscape, slow evolving pads, soft piano, airy textures, meditative
+ambient | Dark ambient drone, deep bass textures, eerie resonance, atmospheric tension
+ambient | Space ambient, floating synths, cosmic reverb, celestial movements, zero gravity
+ambient | Nature ambient, forest sounds, birdsong, gentle stream, eco mindfulness
+ambient | Binaural meditation, theta waves, 432Hz, deep relaxation, healing frequencies
+ambient | Warm ambient, analog synth pads, tape warmth, nostalgic comfort, womb-like
+ambient | Underwater ambient, muffled textures, slow bubbles, submarine, deep ocean calm
+ambient | Winter ambient, frozen textures, distant chimes, quiet snowfall, peaceful cold
+
+# ── CLASSICAL / ORCHESTRAL (documentários, arte, eventos formais, casamentos) ──
+classical | String quartet elegant, 70 BPM, violins viola cello, chamber music, refined
+classical | Romantic piano solo, 60 BPM, expressive rubato, Chopin inspired, emotional
+classical | Baroque orchestral, 110 BPM, harpsichord, strings, contrapuntal, royal elegance
+classical | Minimalist classical, 100 BPM, repetitive patterns, gradual evolution, Glass style
+classical | Waltz orchestral, 85 BPM, three four time, sweeping strings, ballroom
+classical | Opera overture, 120 BPM, full orchestra, dramatic, grand theatre
+classical | Solo cello, 65 BPM, deep resonant, melancholic, concert hall, Bach inspired
+classical | Harp solo, 80 BPM, angelic plucks, heavenly, wedding ceremony, ethereal
+
+# ── ROCK / ALTERNATIVE (aventura, lifestyle rebelde, DIY, sports) ──
+rock | Indie rock, 120 BPM, driving guitars, energetic drums, youthful garage energy
+rock | Soft rock ballad, 75 BPM, clean guitar, warm bass, gentle drums, nostalgic
+rock | Alternative rock 90s, 130 BPM, fuzzy guitars, punchy drums, grunge revival
+rock | Surf rock, 140 BPM, twangy reverb guitar, energetic drums, beach party
+rock | Post-rock crescendo, 80 BPM, clean arpeggios, building intensity, emotional climax
+rock | Psychedelic rock, 100 BPM, swirling guitars, phaser effects, hypnotic trippy
+rock | Stoner rock, 70 BPM, heavy fuzz guitar, slow crushing drums, desert highway
+rock | Punk rock, 180 BPM, fast power chords, aggressive drums, raw rebellion
+rock | Classic rock, 110 BPM, bluesy riffs, solid backbeat, Hammond organ, timeless
+rock | Pop punk, 170 BPM, energetic power chords, catchy melody, youthful angst
+rock | Hard rock, 130 BPM, heavy guitar riffs, pounding drums, arena energy
+rock | Garage rock, 125 BPM, raw production, fuzzy guitars, lo-fi energy, underground
+
+# ── HIP HOP (adicional — boom bap, old school, conscious) ──
+hiphop | Boom bap classic, 90 BPM, dusty drum breaks, jazz samples, gritty bass, 90s NYC
+hiphop | Old school hip hop, 95 BPM, funky drum breaks, scratched samples, block party
+hiphop | Conscious hip hop, 85 BPM, soulful samples, warm bass, thoughtful positive
+hiphop | West coast hip hop, 95 BPM, G-funk synth, smooth bass, laid back, California
+hiphop | East coast hip hop, 88 BPM, dark piano loop, boom bap drums, gritty, NY
+hiphop | Dirty south hip hop, 75 BPM, heavy 808, triplet hi-hats, slow bounce, Atlanta
+hiphop | Abstract hip hop, 82 BPM, experimental textures, glitchy beats, avant-garde
+
+# ── SPORTS / FITNESS / MOTIVATIONAL ──
+sports | High energy workout, 135 BPM, heavy drums, aggressive synths, gym pump power
+sports | Epic sports anthem, 120 BPM, orchestral drums, chanting, stadium victory
+sports | Running beat, 128 BPM, four on the floor, driving bass, steady marathon tempo
+sports | HIIT workout, 140 BPM, intense build-ups, drops, countdown energy, maximum burn
+sports | Yoga flow, 65 BPM, ambient pads, gentle percussion, breath work, mindful movement
+sports | Boxing training, 130 BPM, aggressive drums, dark synths, fight energy, determination
+
+# ── GAMING ──
+gaming | Epic gaming montage, 150 BPM, heavy bass drops, aggressive synths, build drop
+gaming | Retro chiptune game, 140 BPM, 8-bit melodies, NES arpeggios, pixel art nostalgia
+gaming | Dark gaming ambient, 85 BPM, ominous synths, deep bass, dungeon exploration
+gaming | Boss battle, 160 BPM, epic orchestra hybrid, intense percussion, final showdown
+gaming | Platformer happy, 130 BPM, bouncy synths, cheerful melody, colorful level
+gaming | Horror game, 70 BPM, creepy textures, jump scare stings, survival atmosphere
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  TIER 4 — DIFFERENTIATION (world, holiday, kids, niche)              ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+# ── WORLD / GLOBAL FUSION ──
+world | Middle Eastern modern, 95 BPM, oud melody, darbuka rhythm, desert night mystique
+world | Japanese zen, 65 BPM, koto plucks, shakuhachi flute, water sounds, peaceful garden
+world | Indian classical fusion, 100 BPM, sitar, tabla, electronic beat, spiritual modern
+world | Celtic electronic, 100 BPM, fiddle melody, electronic beat, mystical landscape
+world | African drums, 120 BPM, djembe, talking drum, percussion ensemble, tribal energy
+world | Andean pan flute, 80 BPM, charango, soft percussion, mountain sunrise, Peru
+world | Greek bouzouki, 110 BPM, Mediterranean guitar, dance rhythm, seaside taverna
+world | Hawaiian slack key guitar, 85 BPM, ukulele, ocean waves, tropical paradise
+world | Russian folk, 100 BPM, balalaika, accordion, lively dance, traditional celebration
+world | Jewish klezmer, 120 BPM, clarinet, violin, festive dance, wedding celebration
+world | Chinese guzheng, 70 BPM, traditional zither, flowing water, ancient garden
+world | Australian didgeridoo, 60 BPM, drone, clapsticks, outback atmosphere, sacred
+
+# ── SEASONAL / HOLIDAYS ──
+holiday | Christmas festive, 100 BPM, jingle bells, warm strings, sleigh ride magic, cozy
+holiday | Halloween spooky, 70 BPM, theremin, creepy organ, minor key, haunted house
+holiday | Summer party, 118 BPM, upbeat tropical synths, energetic drums, beach sunshine
+holiday | Romantic Valentine, 75 BPM, soft piano, gentle strings, warm candlelit dinner
+holiday | New Year celebration, 120 BPM, confetti synths, countdown energy, champagne pop
+holiday | Easter spring, 95 BPM, light pizzicato strings, birdsong, flowers blooming, renewal
+holiday | Thanksgiving warm, 80 BPM, acoustic guitar, family gathering, gratitude, autumn
+
+# ── KIDS / COMEDY / CARTOON ──
+kids | Playful children, 120 BPM, xylophone, pizzicato strings, cartoon bounce, happy fun
+kids | Lullaby gentle, 60 BPM, music box, soft pads, sleepy soothing, bedtime calm
+kids | Animal parade, 110 BPM, funny bassoon, silly percussion, zoo adventure, playful
+comedy | Comedy quirky, 110 BPM, funny bassoon, silly percussion, sneaky pizzicato, cartoon
+comedy | Silent film comedy, 130 BPM, honky tonk piano, slapstick, Chaplin style, vintage
+comedy | Pratfall comedy, 120 BPM, slide whistle, crash cymbal, trombone, physical humor
+
+# ── NICHE / EXPERIMENTAL (géneros subexplorados — alto valor) ──
+niche | Synth worship ambient, 72 BPM, lush pads, ethereal textures, modern faith spiritual
+niche | Tribal house, 122 BPM, ethnic percussion, deep bass, hypnotic groove, primal
+niche | Baroque pop, 95 BPM, harpsichord, chamber strings, modern beat, elegant whimsy
+niche | Sci-fi ambient drone, 50 BPM, deep space textures, modular synth, cosmic void
+niche | Desert blues rock, 80 BPM, gritty guitar, slow groove, Sahara sand, nomadic
+niche | Vintage Italian cinema, 75 BPM, mandolin, accordion, Fellini nostalgia, dolce vita
+niche | Dark cabaret, 90 BPM, creepy carnival, accordion, theatrical, Tim Burton style
+niche | Steampunk, 110 BPM, clockwork percussion, brass, industrial victorian, adventure
+niche | Noir detective jazz, 65 BPM, walking bass, muted trumpet, rainy city streets
+niche | Nature documentary, 85 BPM, orchestral textures, wildlife, David Attenborough style
+niche | ASMR trigger, very soft delicate sounds, gentle tapping, whispers, ultra relaxing
+niche | Liminal space, 70 BPM, eerie empty mall ambience, nostalgic unease, backrooms
+niche | Utopian synth, 100 BPM, optimistic arpeggios, bright pads, solarpunk future
+
+# ── INSTRUMENTAL SPOTLIGHT (instrumentos solo/virtuosos) ──
+solo | Solo piano emotional, 70 BPM, expressive touch, concert grand, cinematic intimacy
+solo | Solo acoustic guitar, 85 BPM, fingerstyle, harmonics, warm room, virtuoso
+solo | Solo violin, 60 BPM, lyrical melody, vibrato, concert hall, passionate
+solo | Solo cello deep, 55 BPM, resonant bow, melancholic, rich overtones, meditation
+solo | Solo saxophone, 75 BPM, breathy tone, jazz ballad, intimate club, emotional
+solo | Solo harp, 80 BPM, cascading arpeggios, angelic resonance, heavenly, serene
+solo | Solo handpan, 90 BPM, melodic percussion, resonant steel, street performance, hypnotic
+solo | Solo marimba, 100 BPM, wooden mallets, rhythmic patterns, warm resonance, joyful
+
+# ── CONTENT-TYPE SPECIFIC (otimizado p/ formato de vídeo) ──
+vlog | Daily vlog background, 105 BPM, upbeat acoustic, positive energy, morning routine
+vlog | Travel vlog, 115 BPM, tropical house, adventure, drone shots, exploration
+vlog | Cooking video, 95 BPM, jazzy lo-fi, warm kitchen, food prep, cozy
+vlog | Tech unboxing, 110 BPM, clean electronic, futuristic, sleek product reveal
+vlog | Makeup tutorial, 85 BPM, chill R&B, glamorous, beauty routine, soft focus
+vlog | Fashion haul, 120 BPM, runway beat, confident, style edit, trendy
+vlog | Room tour, 80 BPM, lo-fi ambient, cozy aesthetic, interior design, warm
+vlog | Study with me, 75 BPM, lo-fi beats, focused concentration, library, productive
+vlog | Morning routine, 90 BPM, acoustic pop, sunrise, coffee brewing, fresh start
+vlog | Night routine, 70 BPM, ambient R&B, skincare, wind down, cozy evening
+vlog | GRWM, 115 BPM, pop beat, getting ready, confidence, mirror selfie
+vlog | Pack with me, 100 BPM, happy indie, travel prep, suitcase, excitement
+
+# ── MOOD-BASED (emoções específicas para storytelling) ──
+mood | Happy and carefree, 115 BPM, bouncy melody, cheerful, sunny day, pure joy
+mood | Sad and melancholic, 65 BPM, minor piano, soft strings, rainy window, tears
+mood | Hopeful and inspiring, 90 BPM, building synths, gradual crescendo, new beginning
+mood | Tense and anxious, 130 BPM, pulsing rhythm, dissonant textures, heart racing
+mood | Dreamy and ethereal, 75 BPM, floating pads, reverb wash, cloud walking
+mood | Confident and powerful, 120 BPM, strong beat, assertive bass, boss energy
+mood | Romantic and tender, 70 BPM, soft piano, gentle strings, candlelight intimacy
+mood | Mysterious and curious, 85 BPM, pizzicato strings, subtle pulse, investigation
+mood | Angry and aggressive, 150 BPM, distorted guitars, pounding drums, rage release
+mood | Peaceful and serene, 60 BPM, ambient pads, gentle nature sounds, inner calm
+mood | Quirky and playful, 110 BPM, unusual percussion, offbeat melody, whimsical fun
+mood | Nostalgic and warm, 80 BPM, analog textures, old photographs, bittersweet memories
+
+# ── VERTICAL VIDEO OPTIMIZED (TikTok/Reels/Shorts — hooks + drops) ──
+reels | TikTok transition beat, 125 BPM, build up to drop, snappy snare, viral transition
+reels | Instagram Reels lifestyle, 115 BPM, trendy beat, clean production, aesthetic vibes
+reels | YouTube Shorts hook intro, 130 BPM, immediate grab, 3 second hook, bold start
+reels | Dance challenge beat, 120 BPM, bouncy rhythm, catchy loop, choreography ready
+reels | Before after reveal, 110 BPM, dramatic pause, beat drop, transformation reveal
+reels | Satisfying beat, 105 BPM, ASMR textures, rhythmic clicks, oddly satisfying loop
+reels | POV cinematic, 95 BPM, atmospheric, first person perspective, immersive
+reels | Text message story, 100 BPM, minimal beat, typing sounds vibe, text narrative
+reels | Photo dump slideshow, 108 BPM, nostalgic beat, warm filter, memory montage
+reels | Tutorial step by step, 112 BPM, clean instructional beat, clear sections, how-to
+reels | Unboxing reveal, 118 BPM, anticipation build, smooth reveal, product showcase
+reels | Outfit change, 125 BPM, fashion beat, snappy cuts, style transition, runway
+reels | Food recipe, 105 BPM, cooking rhythm, chopping beat, tasty result, foodie
+reels | Day in my life, 100 BPM, vlog beat, varied sections, real life, authentic
+reels | Motivational quote, 95 BPM, inspiring build, text overlay ready, empowerment
+
+# ── GENRE DEEP CUTS (sub-géneros adicionais do Epidemic Sound) ──
+electro | Electro swing, 120 BPM, vintage jazz samples, electronic beat, Gatsby party
+edm | Future house, 126 BPM, metallic bass, crisp production, modern club, energetic
+edm | Big room house, 128 BPM, massive drops, arena energy, hands up, festival main
+edm | Bass house, 125 BPM, wobbly bassline, garage influence, underground club energy
+edm | Tropical bass, 105 BPM, Caribbean influence, heavy sub, dancefloor, island party
+rnb | PluggnB, 80 BPM, dreamy pads, soft 808, melodic, internet underground, vibey
+hiphop | Memphis rap, 70 BPM, dark sample, slow drums, gritty, 90s Tennessee, underground
+hiphop | Chopped and screwed, 60 BPM, slowed down sample, heavy bass, Houston, syrup
+latin | Bachata, 125 BPM, romantic guitar, bongos, sensual dance, Dominican romance
+latin | Corrido tumbado, 90 BPM, acoustic guitar, trap drums, regional Mexican, modern
+latin | Dembow, 115 BPM, fast reggaeton rhythm, aggressive, Dominican street energy
+latin | Funk carioca, 130 BPM, tamborzão, Portuguese vocal, Rio favela, baile funk
+latin | Forró, 100 BPM, accordion, zabumba, triangle, northeast Brazil, dance party
+world | Fado portuguese, 70 BPM, Portuguese guitar, saudade, Lisbon, melancholic beauty
+world | Taiko drums japanese, 80 BPM, massive drums, ritualistic, powerful, ancient
+world | Gamelan balinese, 100 BPM, metallic percussion, interlocking patterns, temple
+world | Celtic harp, 75 BPM, Irish harp, rolling hills, misty morning, ancient mysticism
+world | Tuvan throat singing, 50 BPM, overtone harmonics, steppes, shamanic, deep earth
+jazz | Ragtime piano, 120 BPM, syncopated stride, Scott Joplin, saloon, vintage fun
+jazz | Dixieland jazz, 130 BPM, clarinet lead, banjo, tuba, New Orleans street parade
+classical | Gregorian chant, 50 BPM, monophonic voices, cathedral reverb, medieval sacred
+classical | Renaissance lute, 65 BPM, courtly dance, plucked strings, royal garden, 1500s
+classical | Impressionist piano, 75 BPM, Debussy style, whole tone scales, water reflections
+ambient | Rainforest ambient, 55 BPM, tropical birds, dripping water, dense green, Amazon
+ambient | Arctic ambient, 40 BPM, howling wind, ice cracks, frozen tundra, isolation
+ambient | Desert ambient, 50 BPM, hot wind, sand shifting, mirage, midday sun, Sahara
+cinematic | Spy thriller, 100 BPM, tense strings, jazz drums, Bond style, espionage
+cinematic | Superhero theme, 80 BPM, heroic brass, powerful percussion, flying, triumphant
+cinematic | Fantasy adventure, 70 BPM, magical strings, choir, mythical creatures, epic quest
+cinematic | Post-apocalyptic, 55 BPM, desolate textures, broken piano, ruined world, survival
+
+# ── MORE CONTENT-TYPE SPECIFIC ──
+vlog | Wedding highlights, 75 BPM, romantic acoustic, love story, special day, cinematic
+vlog | Real estate tour, 85 BPM, elegant ambient, spacious, modern home, aspirational
+vlog | Podcast intro, 100 BPM, professional beat, clean, short loop, talk show ready
+vlog | Educational explainer, 95 BPM, neutral background, informative, diagrams, tutorial
+vlog | Gaming stream, 130 BPM, energetic electronic, stream starting soon, hype
+vlog | Art timelapse, 90 BPM, creative flow, brush strokes, artistic process, satisfying
+vlog | Car review, 115 BPM, driving beat, automotive, sleek, horsepower, road trip
+vlog | Drone footage, 80 BPM, cinematic ambient, aerial views, sweeping, majestic
+vlog | Coffee shop ambience, 70 BPM, jazzy lo-fi, espresso machine, cozy café, chatter
+vlog | Book review, 75 BPM, quiet acoustic, library, pages turning, literary, thoughtful
+vlog | Garden tour, 85 BPM, folk acoustic, flowers, butterflies, spring growth, peaceful
+vlog | Minimalist lifestyle, 70 BPM, sparse ambient, clean space, intentional living, calm
+vlog | Street photography, 100 BPM, urban beat, candid moments, city life, raw
+vlog | Surf session, 110 BPM, surf rock, wave riding, ocean spray, endless summer
+vlog | Camping adventure, 90 BPM, campfire guitar, forest, tent, starry night, outdoors
+vlog | Pet compilation, 120 BPM, playful beat, cute animals, funny moments, wholesome
+
+# ── BPM SPECIFIC GRID (110-130 BPM sweet spot p/ social media) ──
+edm | Groovy house 115 BPM, funky bassline, vocal samples, warm filter, pool party
+pop | Feel good pop 118 BPM, handclaps, positive vibes, sunshine, radio friendly
+edm | Nu disco 116 BPM, funky guitar, string stabs, glitter ball, Studio 54 revival
+rnb | Chill trap soul 85 BPM, atmospheric pads, slow bounce, moody, late drive
+lofi | Jazz cafe 90 BPM, piano trio, ambient chatter, coffee aroma, rainy afternoon
+trap | Melodic trap 135 BPM, emotional melody, heavy 808, future bass influence, crying
+edm | Melodic dubstep 140 BPM, beautiful chords, powerful drops, emotional, Seven Lions
+pop | Dream pop 92 BPM, shoegaze guitars, ethereal vocals, reverb wash, Cocteau Twins
+rock | Math rock 150 BPM, complex time signatures, tapping guitar, intricate, technical
+edm | Synthwave pop 105 BPM, vintage drums, synth melody, driving at night, retro future
+
+# ── HYBRID GENRES (fusões criativas — alto valor) ──
+fusion | Lo-fi trap jazz, 82 BPM, saxophone samples, trap drums, vinyl crackle, late night
+fusion | Orchestral EDM, 128 BPM, strings with sidechain, cinematic drop, epic hybrid
+fusion | Flamenco trap, 95 BPM, Spanish guitar, 808 bass, modern Latin, fire
+fusion | Bluegrass house, 120 BPM, banjo drop, fiddle over four on floor, barn rave
+fusion | Classical phonk, 90 BPM, string quartet sample, phonk drums, baroque underground
+fusion | Reggaeton rock, 100 BPM, distorted guitar, dembow beat, alt Latino, rebellion
+fusion | Celtic ambient, 65 BPM, Irish whistle, electronic pads, misty mountains, ethereal
+fusion | Gospel house, 122 BPM, choir sample, piano house, church energy, uplifting
+fusion | Indian trap, 95 BPM, sitar melody, 808 drums, Mumbai streets, modern fusion
+fusion | Afro house, 120 BPM, African percussion, deep house groove, tribal tech
+fusion | Japanese lo-fi, 78 BPM, koto samples, lo-fi drums, anime aesthetic, Tokyo night
+fusion | Balkan brass EDM, 130 BPM, trumpet section, electronic beat, wedding rave, wild
+
+# ── SHORT-FORM OPTIMIZED (hooks em <3 segundos) ──
+hook | Instant hook beat, 128 BPM, attention grabbing first second, viral loop, bold intro
+hook | Transition swoosh, 120 BPM, riser effect, impact drop, before-after, smooth shift
+hook | Countdown timer, 130 BPM, ticking build, explosive release, deadline, urgency
+hook | Glitch transition, 110 BPM, digital stutter, VHS effect, retro tech, video edit
+hook | Magic spell, 100 BPM, sparkle sounds, whoosh, transformation, fairy dust, reveal
+hook | Punch impact, 90 BPM, heavy hit, slow motion, action freeze, cinematic moment
+hook | Swipe transition, 115 BPM, smooth slide, whoosh, next scene, seamless flow
+hook | Snap change, 125 BPM, finger snap, instant switch, outfit change, TikTok
+hook | Rewind effect, 100 BPM, tape rewind, reverse audio, flashback, time travel
